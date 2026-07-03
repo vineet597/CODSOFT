@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Quiz</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+.container{
+    width:500px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:15px;
+}
+
+h2{
+    color:#007bff;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Online Quiz</h2>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"What does HTML stand for?",
+options:[
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Hyperlinks Text Mark Language",
+"Home Tool Markup Language"
+],
+answer:0
+},
+
+{
+question:"Which tag is used to create a hyperlink?",
+options:[
+"<img>",
+"<a>",
+"<table>",
+"<p>"
+],
+answer:1
+},
+
+{
+question:"Which language is used for styling web pages?",
+options:[
+"HTML",
+"CSS",
+"Python",
+"Java"
+],
+answer:1
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = quiz[currentQuestion];
+
+document.getElementById("question").innerHTML = q.question;
+
+let html = "";
+
+for(let i=0;i<q.options.length;i++){
+
+html += `
+<label>
+<input type="radio" name="answer" value="${i}">
+${q.options[i]}
+</label><br><br>
+`;
+
+}
+
+document.getElementById("options").innerHTML = html;
+
+}
+
+function nextQuestion(){
+
+let selected = document.querySelector('input[name="answer"]:checked');
+
+if(selected){
+
+if(parseInt(selected.value) === quiz[currentQuestion].answer){
+
+score++;
+
+}
+
+}
+
+currentQuestion++;
+
+if(currentQuestion < quiz.length){
+
+loadQuestion();
+
+}
+
+else{
+
+document.querySelector(".container").innerHTML = `
+<h2>Quiz Completed!</h2>
+<h3>Your Score: ${score} / ${quiz.length}</h3>
+<button onclick="location.reload()">Try Again</button>
+`;
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
